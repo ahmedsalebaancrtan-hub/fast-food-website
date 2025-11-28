@@ -1,0 +1,290 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Cunto Fudud - Home</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      background-color: #fef9f4;
+      color: #212121;
+      font-family: 'Roboto', sans-serif;
+    }
+
+    /* ✅ Animations */
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .fade-in {
+      animation: fadeIn 1s ease-in-out;
+    }
+
+    .fade-in-up {
+      animation: fadeInUp 1s ease-out forwards;
+    }
+
+    .hover-scale {
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .hover-scale:hover {
+      transform: scale(1.03);
+      box-shadow: 0 8px 18px rgba(0,0,0,0.2);
+    }
+
+   .hero {
+  position: relative;
+  background: linear-gradient(-45deg, #ff5722, #ff7043, #ff9800, #ffc107);
+  background-size: 400% 400%;
+  animation: gradientBG 15s ease infinite;
+  padding: 120px 20px;
+  text-align: center;
+  color: white;
+}
+
+@keyframes gradientBG {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-color: rgba(0, 0, 0, 0.5);
+      z-index: 0;
+    }
+
+    .hero h1,
+    .hero a {
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero h1 {
+      animation: fadeInUp 1.5s ease-out;
+    }
+
+    .btn-cta {
+      background-color: #ff5722;
+      color: white;
+      font-weight: bold;
+      border: none;
+      border-radius: 50px;
+      padding: 12px 35px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+      transition: all 0.3s ease-in-out;
+    }
+
+    .btn-cta:hover {
+      background-color: #e64a19;
+      box-shadow: 0 6px 20px rgba(255, 87, 34, 0.5);
+      transform: translateY(-2px);
+    }
+
+    .featured-section h3 {
+      font-weight: bold;
+      animation: fadeIn 1s ease-in;
+    }
+
+    .category-shortcuts .emoji {
+      font-size: 36px;
+      display: block;
+      transition: transform 0.3s ease;
+    }
+
+    .category-shortcuts .emoji:hover {
+      transform: rotate(5deg) scale(1.2);
+    }
+
+    .category-shortcuts p {
+      margin-top: 8px;
+      font-weight: 500;
+    }
+
+    .card-special {
+      border: 1px solid #ffcc80;
+      border-radius: 12px;
+      padding: 15px;
+      background-color: white;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .card-special:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 16px rgba(0,0,0,0.15);
+    }
+
+    .btn-success {
+      background-color: #ff5722;
+      border: none;
+    }
+
+    .btn-success:hover {
+      background-color: #e64a19;
+    }
+
+    .btn-outline-dark:hover {
+      background-color: #212121;
+      color: white;
+    }
+
+    footer {
+      background-color: #ff5722;
+      color: white;
+      padding: 40px 20px;
+      margin-top: 60px;
+    }
+
+    footer a {
+      color: #fff3cd;
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+<!-- ✅ Hero Section -->
+<div class="hero">
+  <h1 class="display-4 fw-bold">Delicious Food,<br> Delivered Fast</h1>
+  <a href="#menu" class="btn btn-cta mt-4">Order Now</a>
+</div>
+
+<!-- ✅ Featured Specials -->
+<div class="container py-5 featured-section fade-in">
+  <h3 class="text-center mb-4">🔥 Featured Specials</h3>
+  <div class="row justify-content-center">
+    {% for item in items|slice:":3" %}
+    <div class="col-md-3 col-sm-6 mb-4">
+      <div class="card-special text-center hover-scale">
+        <span class="badge bg-warning text-dark mb-2">Limited Time!</span>
+        {% if item.image %}
+          <img src="{{ item.image.url }}" alt="{{ item.name }}" class="img-fluid mb-2" style="height:100px; object-fit:cover;">
+        {% endif %}
+        <h6 class="fw-bold">{{ item.name }}</h6>
+        <p class="mb-1">${{ item.price }}</p>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+
+<!-- ✅ Category Shortcuts -->
+<div class="container category-shortcuts text-center mb-5 fade-in-up">
+  <h4 class="fw-bold mb-4">🍽️ Category Shortcuts</h4>
+  <div class="row justify-content-center">
+    <div class="col-3">
+      <span class="emoji">🍔</span>
+      <p>Burgers</p>
+    </div>
+    <div class="col-3">
+      <span class="emoji">🍕</span>
+      <p>Pizzas</p>
+    </div>
+    <div class="col-3">
+      <span class="emoji">🥤</span>
+      <p>Drinks</p>
+    </div>
+  </div>
+</div>
+
+<!-- ✅ Menu Section -->
+<div class="container fade-in" id="menu">
+  <h2 class="mb-4 text-center">🍟 Fast_food Menu</h2>
+
+  <ul class="nav nav-tabs justify-content-center mb-4">
+    <li class="nav-item">
+      <a class="nav-link {% if not active_category %}active{% endif %}" href="{% url 'home' %}">All</a>
+    </li>
+    {% for category in categories %}
+    <li class="nav-item">
+      <a class="nav-link {% if active_category == category.id %}active{% endif %}" href="?category={{ category.id }}">
+        {{ category.name }}
+      </a>
+    </li>
+    {% endfor %}
+  </ul>
+
+  <div class="row">
+    {% for item in items %}
+    <div class="col-md-4 mb-4">
+      <div class="card h-100 shadow-sm hover-scale">
+        {% if item.image %}
+        <img src="{{ item.image.url }}" class="card-img-top" alt="{{ item.name }}" style="height: 200px; object-fit: cover;">
+        {% endif %}
+        <div class="card-body d-flex flex-column">
+          <h5 class="card-title">{{ item.name }}</h5>
+          <p class="card-text">{{ item.description|default:"No description" }}</p>
+          <p class="card-text mt-auto"><strong>${{ item.price }}</strong></p>
+          <a href="{% url 'add_to_cart' item.id %}" class="btn btn-success mt-2">Add to Cart</a>
+        </div>
+      </div>
+    </div>
+    {% empty %}
+    <p>No items available.</p>
+    {% endfor %}
+  </div>
+
+  <div class="text-center mt-4">
+    <a href="{% url 'view_cart' %}" class="btn btn-outline-dark">🛒 View Cart</a>
+  </div>
+</div>
+
+<!-- ✅ Footer -->
+<footer>
+  <div class="container">
+    <div class="row">
+      <div class="col-md-6 mb-4">
+        <h5>Subscribe to Our Newsletter</h5>
+        <form method="post">
+          {% csrf_token %}
+          {{ form.email }}
+          <button type="submit" class="btn btn-warning text-dark mt-2">Subscribe</button>
+        </form>
+        {% if messages %}
+        {% for message in messages %}
+        <div class="alert alert-success mt-2">{{ message }}</div>
+        {% endfor %}
+        {% endif %}
+      </div>
+      <div class="col-md-6">
+        <h5>Contact & Info</h5>
+        <p>📍 Hargeisa, Somaliland</p>
+        <p>📞 +252 65 9056302</p>
+        <p>📞 +252 65 9056302</p>
+        <p>📞 +252 67  60593254</p>
+        <p>🕐 Open: 6AM - 10PM</p>
+        <p class="mt-3">
+          <a href="#" target="_blank">Facebook</a> |
+          <a href="#" target="_blank">Instagram</a> |
+          <a href="https://twitter.com/yourpage" target="_blank">Twitter</a>
+        </p>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
